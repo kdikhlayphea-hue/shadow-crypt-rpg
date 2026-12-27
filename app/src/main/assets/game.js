@@ -198,7 +198,8 @@ function startNewGame(clsKey) {
   const c = CLASSES[clsKey];
   const f = generateFloor(1);
   state = {
-    clsKey, floor: 1, kills: 0, turn: 0,
+    clsKey, floor: 1, maxFloor: 1, kills: 0, turn: 0,
+    bestiary: {},
     logs: [`เข้าสู่ ${getBiome(1).name} ในฐานะ ${c.name}!`],
     player: {
       x: f.startX, y: f.startY, vx: f.startX, vy: f.startY, ox: 0, oy: 0, hitTimer: 0,
@@ -383,6 +384,8 @@ function attackEnemy(enemy, mult = 1.0, extraEffect = null) {
 function killEnemy(enemy) {
   state.dungeon.enemies = state.dungeon.enemies.filter(e => e.id !== enemy.id);
   state.kills++;
+  if (!state.bestiary) state.bestiary = {};
+  state.bestiary[enemy.key] = (state.bestiary[enemy.key] || 0) + 1;
   state.player.gold += enemy.gold;
   state.player.xp += enemy.xp;
   spawnParticles(enemy.x * TILE + TILE / 2, enemy.y * TILE + TILE / 2, '#c084fc', 20, 3.5);
@@ -692,6 +695,66 @@ function openShop() {
 
 function openMenu() { document.getElementById('menu-modal').classList.add('open'); }
 function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); }
+
+function openBlacksmith() {
+  if (!state) return;
+  closeModals();
+  const p = state.player;
+  document.getElementById('forge-gold').textContent = `🪙 ทองของคุณ: ${p.gold}`;
+  const list = document.getElementById('forge-list');
+  list.innerHTML = '';
+  const slots = [
+    { key: 'weapon', label: 'อาวุธ' },
+    { key: 'armor', label: 'เกราะ' },
+    { key: 'ring', label: 'แหวน' }
+  ];
+  slots.forEach(s => {
+    const eq = p[s.key];
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    if (!eq) {
+      row.innerHTML = `<div><span style="color:var(--muted)">${s.label}: ยังไม่ได้สวมใส่</span></div>`;
+    } else {
+      const lv = eq.forgeLv || 0;
+      const cost = 35 + lv * 25;
+      row.innerHTML = `<div><b style="color:${eq.color || '#fff'}">${eq.ico} ${eq.name} (ตีบวก +${lv})</b><div style="font-size:11px;color:var(--gold)">ค่าตีบวก: ${cost} ทอง</div></div><button class="btn sm">⚒️ ตีบวก</button>`;
+      row.querySelector('button').onclick = () => {
+        if (p.gold < cost) { addLog('ทองไม่พอสำหรับตีบวก!'); return; }
+        p.gold -= cost;
+        eq.forgeLv = lv + 1;
+        if (eq.atk) eq.atk += 2;
+        if (eq.def) eq.def += 1;
+        if (eq.hp) eq.hp += 6;
+        if (eq.mp) eq.mp += 4;
+        SFX.forge();
+        haptic(45);
+        addLog(`⚒️ ตีบวก ${eq.name} สำเร็จเป็น +${eq.forgeLv}!`);
+        openBlacksmith();
+        updateHUD();
+        saveGame();
+      };
+    }
+    list.appendChild(row);
+  });
+  document.getElementById('forge-modal').classList.add('open');
+}
+
+function openBestiary() {
+  if (!state) return;
+  closeModals();
+  const b = state.bestiary || {};
+  const list = document.getElementById('bestiary-list');
+  list.innerHTML = '';
+  const all = [...ENEMY_TEMPLATES, ...BOSS_TEMPLATES];
+  all.forEach(m => {
+    const kills = b[m.key] || 0;
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `<div><b>${kills > 0 ? m.name : '??? (ยังไม่เคยปราบ)'}</b><div style="font-size:11px;color:var(--muted)">HP ${m.hp} • ATK ${m.atk} • DEF ${m.def}</div></div><span class="badge">💀 ${kills}</span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('bestiary-modal').classList.add('open');
+}
 
 function returnToTitle() {
   closeModals();

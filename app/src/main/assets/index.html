@@ -234,7 +234,7 @@
   </div>
 
   <!-- Title / Class Select -->
-  <div class="modal open" id="title-modal">
+  <div class="modal open" id="title-modal" style="background:linear-gradient(rgba(6,7,12,0.72),rgba(6,7,12,0.96)),url('gfx/title_bg.png') top/cover no-repeat">
     <div class="title-logo">
       <h1>SHADOW CRYPT RPG</h1>
       <div style="color:var(--muted);font-size:12.5px">Pixel-Art Roguelike Dungeon Adventure</div>
@@ -332,8 +332,29 @@
       • ทุก 3 ชั้นจะมีโซนไบโอมใหม่และร้านค้า<br>
       • ทุก 5 ชั้นจะพบบอสผู้พิทักษ์!
     </div>
+    <button class="btn secondary" style="margin-bottom:8px" onclick="openBlacksmith()">⚒️ โรงตีเหล็ก (ตีบวกอุปกรณ์)</button>
+    <button class="btn secondary" style="margin-bottom:8px" onclick="openBestiary()">📖 สารานุกรมมอนสเตอร์</button>
     <button class="btn secondary" style="margin-bottom:10px" onclick="saveGame();closeModals();addLog('บันทึกเกมเรียบร้อย 💾')">💾 บันทึกเกม</button>
     <button class="btn" style="background:#b91c1c" onclick="returnToTitle()">🏠 กลับหน้าหลัก</button>
+  </div>
+
+  <!-- Blacksmith Modal -->
+  <div class="modal" id="forge-modal">
+    <div class="modal-header">
+      <div class="modal-title">⚒️ โรงตีเหล็กเอลเดนการ์ด</div>
+      <button class="btn secondary sm" onclick="closeModals()">ปิด</button>
+    </div>
+    <div style="margin-bottom:10px;font-weight:700;color:var(--gold)" id="forge-gold"></div>
+    <div class="card" id="forge-list"></div>
+  </div>
+
+  <!-- Bestiary Modal -->
+  <div class="modal" id="bestiary-modal">
+    <div class="modal-header">
+      <div class="modal-title">📖 สารานุกรมมอนสเตอร์</div>
+      <button class="btn secondary sm" onclick="closeModals()">ปิด</button>
+    </div>
+    <div class="card" id="bestiary-list" style="flex:1;overflow-y:auto"></div>
   </div>
 
   <!-- Game Over Modal -->
