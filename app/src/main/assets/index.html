@@ -6,11 +6,11 @@
 <title>Shadow Crypt RPG</title>
 <style>
   :root {
-    --bg: #0b0c12;
-    --panel: #141724;
-    --panel-2: #1c2033;
-    --border: #2b314d;
-    --text: #eef2ff;
+    --bg: #08090f;
+    --panel: #121521;
+    --panel-2: #1b2033;
+    --border: #2c3352;
+    --text: #f1f5f9;
     --muted: #94a3b8;
     --hp: #ef4444;
     --mp: #3b82f6;
@@ -26,315 +26,150 @@
     -webkit-user-select: none;
   }
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
-    overflow: hidden;
-    touch-action: manipulation;
+    overflow: hidden; touch-action: manipulation;
   }
   #app {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100dvh;
-    max-width: 540px;
-    margin: 0 auto;
-    position: relative;
-    background: var(--bg);
+    display: flex; flex-direction: column;
+    width: 100%; height: 100dvh; max-width: 560px;
+    margin: 0 auto; position: relative; background: var(--bg);
   }
-
-  /* HUD */
   .hud {
     background: var(--panel);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--border);
     padding: 8px 10px 6px;
-    flex-shrink: 0;
-    z-index: 5;
+    flex-shrink: 0; z-index: 5;
   }
   .hud-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    margin-bottom: 6px;
-    gap: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; margin-bottom: 6px; gap: 5px;
   }
   .badge {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 3px 7px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 7px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
   }
-  .hud-bars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .bar-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 700;
-  }
+  .hud-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bar-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
   .bar {
-    height: 8px;
-    background: #090a10;
-    border-radius: 99px;
-    overflow: hidden;
-    border: 1px solid #262b42;
+    height: 9px; background: #07080d; border-radius: 4px;
+    overflow: hidden; border: 1px solid #262b42;
   }
-  .bar-fill {
-    height: 100%;
-    transition: width 0.18s ease;
-  }
-  .xp-bar {
-    height: 4px;
-    margin-top: 5px;
-    background: #090a10;
-    border-radius: 99px;
-    overflow: hidden;
+  .bar-fill { height: 100%; transition: width 0.16s ease; }
+  .xp-bar { height: 4px; margin-top: 5px; background: #07080d; border-radius: 4px; overflow: hidden; }
+  .quest-strip {
+    margin-top: 4px; font-size: 11px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
   }
 
-  /* Canvas Stage */
   .stage-wrap {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    background: #07080d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    position: relative; flex: 1; min-height: 0;
+    background: #06070c; overflow: hidden;
   }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
+  canvas#gameCanvas {
+    display: block; width: 100%; height: 100%;
     image-rendering: pixelated;
   }
   .log-overlay {
-    position: absolute;
-    left: 8px;
-    right: 8px;
-    bottom: 6px;
-    pointer-events: none;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    position: absolute; left: 8px; right: 8px; bottom: 6px;
+    pointer-events: none; display: flex; flex-direction: column; gap: 2px;
   }
   .log-line {
-    background: rgba(11, 12, 18, 0.78);
+    background: rgba(8, 9, 15, 0.82);
     border-left: 3px solid var(--accent);
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 11.5px;
-    line-height: 1.3;
-    color: #e2e8f0;
-    backdrop-filter: blur(2px);
+    padding: 3px 8px; border-radius: 4px;
+    font-size: 11.5px; line-height: 1.3; color: #e2e8f0;
   }
   .boss-bar-overlay {
-    position: absolute;
-    top: 8px;
-    left: 12px;
-    right: 12px;
-    background: rgba(20, 23, 36, 0.9);
-    border: 1px solid #7f1d1d;
-    border-radius: 8px;
-    padding: 5px 8px;
-    pointer-events: none;
-    display: none;
+    position: absolute; top: 8px; left: 12px; right: 12px;
+    background: rgba(18, 21, 33, 0.92); border: 1px solid #991b1b;
+    border-radius: 8px; padding: 5px 8px; pointer-events: none; display: none;
   }
 
-  /* Controls */
   .controls {
-    background: var(--panel);
-    border-top: 1px solid var(--border);
-    padding: 10px 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
+    background: var(--panel); border-top: 2px solid var(--border);
+    padding: 10px 12px 14px; display: flex;
+    justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0;
   }
   .dpad {
-    display: grid;
-    grid-template-columns: repeat(3, 48px);
-    grid-template-rows: repeat(3, 44px);
-    gap: 4px;
+    display: grid; grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 44px); gap: 4px;
   }
   .dpad-btn {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font-size: 18px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 3px 0 #090a10;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 #07080d;
   }
-  .dpad-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #090a10;
-    background: #282e47;
-  }
+  .dpad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #07080d; background: #29304d; }
   .dpad-empty { visibility: hidden; }
-  .dpad-wait {
-    font-size: 12px;
-    background: #161928;
-    color: var(--muted);
-  }
+  .dpad-wait { font-size: 12px; background: #161928; color: var(--muted); }
 
-  .actions {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    flex: 1;
-    max-width: 196px;
-  }
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex: 1; max-width: 196px; }
   .act-btn {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    padding: 8px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    font-size: 11px;
-    font-weight: 700;
-    min-height: 64px;
-    box-shadow: 0 3px 0 #090a10;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); padding: 8px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 11px; font-weight: 700; min-height: 64px;
+    box-shadow: 0 3px 0 #07080d;
   }
-  .act-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #090a10;
-  }
+  .act-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #07080d; }
   .act-btn .ico { font-size: 20px; }
   .act-btn.primary { border-color: #7c3aed; background: #261a42; }
   .act-btn.heal { border-color: #b91c1c; background: #2d1419; }
   .act-btn.stairs { border-color: #eab308; background: #2e2510; }
-  .act-btn:disabled { opacity: 0.45; }
 
-  /* Modals */
   .modal {
-    position: absolute;
-    inset: 0;
-    background: rgba(7, 8, 13, 0.92);
-    z-index: 20;
-    display: none;
-    flex-direction: column;
-    padding: 16px;
-    overflow-y: auto;
+    position: absolute; inset: 0; background: rgba(6, 7, 12, 0.94);
+    z-index: 20; display: none; flex-direction: column;
+    padding: 16px; overflow-y: auto;
   }
   .modal.open { display: flex; }
   .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;
   }
   .modal-title { font-size: 18px; font-weight: 800; }
   .btn {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
+    background: var(--accent); color: #fff; border: none; border-radius: 8px;
+    padding: 11px 14px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center;
   }
-  .btn.secondary {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
+  .btn.secondary { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
   .btn.sm { padding: 6px 10px; font-size: 12px; }
   .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px; margin-bottom: 9px;
   }
-  .class-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: border-color 0.15s;
-  }
+  .class-card { display: flex; align-items: center; gap: 12px; cursor: pointer; }
   .class-card:active { border-color: var(--accent); background: var(--panel-2); }
   .class-ico {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: var(--panel-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    flex-shrink: 0;
+    width: 52px; height: 52px; border-radius: 10px; background: #0b0d16;
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
+  .class-ico canvas { width: 42px; height: 42px; image-rendering: pixelated; }
   .item-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 0;
-    border-bottom: 1px solid #1f2438;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; padding: 8px 0; border-bottom: 1px solid #1f2438;
   }
   .item-row:last-child { border-bottom: none; }
-  .equip-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
-  }
+  .equip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
   .equip-slot {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 6px;
-    text-align: center;
-    font-size: 11px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 11px;
   }
-  .title-logo {
-    text-align: center;
-    padding: 20px 0 14px;
-  }
+  .title-logo { text-align: center; padding: 12px 0 10px; }
   .title-logo h1 {
-    margin: 6px 0 4px;
-    font-size: 26px;
+    margin: 4px 0; font-size: 26px; letter-spacing: 1px;
     background: linear-gradient(135deg, #f8fafc, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- HUD -->
   <div class="hud">
     <div class="hud-top">
       <span class="badge" id="hud-floor">🏰 ชั้น 1</span>
@@ -345,18 +180,18 @@
     </div>
     <div class="hud-bars">
       <div class="bar-wrap">
-        <div class="bar-label"><span style="color:#fca5a5">❤️ HP</span><span id="hud-hp-txt">40/40</span></div>
+        <div class="bar-label"><span style="color:#fca5a5">❤️ HP</span><span id="hud-hp-txt">62/62</span></div>
         <div class="bar"><div class="bar-fill" id="hud-hp-bar" style="width:100%;background:var(--hp)"></div></div>
       </div>
       <div class="bar-wrap">
-        <div class="bar-label"><span style="color:#93c5fd">💧 MP</span><span id="hud-mp-txt">20/20</span></div>
+        <div class="bar-label"><span style="color:#93c5fd">💧 MP</span><span id="hud-mp-txt">22/22</span></div>
         <div class="bar"><div class="bar-fill" id="hud-mp-bar" style="width:100%;background:var(--mp)"></div></div>
       </div>
     </div>
     <div class="xp-bar"><div class="bar-fill" id="hud-xp-bar" style="width:0%;background:var(--xp)"></div></div>
+    <div class="quest-strip"><span id="quest-badge" style="color:#fde047">📜 ภารกิจ...</span></div>
   </div>
 
-  <!-- Game Canvas -->
   <div class="stage-wrap">
     <canvas id="gameCanvas"></canvas>
     <div class="boss-bar-overlay" id="boss-bar">
@@ -366,7 +201,6 @@
     <div class="log-overlay" id="log-box"></div>
   </div>
 
-  <!-- Touch Controls -->
   <div class="controls">
     <div class="dpad">
       <div class="dpad-empty"></div>
@@ -381,8 +215,8 @@
     </div>
     <div class="actions">
       <button class="act-btn primary" id="btn-skill" onclick="useSkill()">
-        <span class="ico" id="skill-ico">⚡</span>
-        <span id="skill-name">สกิล (8 MP)</span>
+        <span class="ico">⚡</span>
+        <span id="skill-name">สกิล</span>
       </button>
       <button class="act-btn heal" id="btn-potion" onclick="quickPotion()">
         <span class="ico">🧪</span>
@@ -393,51 +227,59 @@
         <span>กระเป๋า</span>
       </button>
       <button class="act-btn" id="btn-context" onclick="contextAction()">
-        <span class="ico" id="ctx-ico">🔍</span>
-        <span id="ctx-label">สำรวจ</span>
+        <span class="ico" id="ctx-ico">⏳</span>
+        <span id="ctx-label">รอ/ฟื้นMP</span>
       </button>
     </div>
   </div>
 
-  <!-- Title / Class Select Modal -->
+  <!-- Title / Class Select -->
   <div class="modal open" id="title-modal">
     <div class="title-logo">
-      <div style="font-size:48px">⚔️</div>
-      <h1>SHADOW CRYPT</h1>
-      <div style="color:var(--muted);font-size:13px">เกมผจญภัยดันเจี้ยน Roguelike RPG</div>
-      <div id="best-score" style="margin-top:6px;font-size:12px;color:var(--gold)"></div>
+      <h1>SHADOW CRYPT RPG</h1>
+      <div style="color:var(--muted);font-size:12.5px">Pixel-Art Roguelike Dungeon Adventure</div>
+      <div id="best-score" style="margin-top:5px;font-size:12px;color:var(--gold)"></div>
     </div>
 
-    <button class="btn" id="btn-continue" style="display:none;margin-bottom:14px;background:var(--green)" onclick="continueGame()">
+    <button class="btn" id="btn-continue" style="display:none;margin-bottom:12px;background:var(--green)" onclick="continueGame()">
       ▶ เล่นต่อจากเซฟล่าสุด
     </button>
 
-    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px">เลือกอาชีพเพื่อเริ่มผจญภัยใหม่:</div>
+    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px">เลือกอาชีพนักผจญภัย:</div>
 
     <div class="card class-card" onclick="startNewGame('knight')">
-      <div class="class-ico">🛡️</div>
+      <div class="class-ico"><canvas id="prev-knight" width="48" height="48"></canvas></div>
       <div>
         <div style="font-weight:800;font-size:15px;color:#fca5a5">อัศวิน (Knight)</div>
-        <div style="font-size:12px;color:var(--muted)">HP 55 • ATK 7 • DEF 3</div>
-        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: ฟาดโล่ (8 MP) — โจมตี + สตั๊นศัตรู 2 เทิร์น</div>
+        <div style="font-size:11.5px;color:var(--muted)">HP 62 • ATK 8 • DEF 3</div>
+        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: ฟาดโล่ — สตั๊นศัตรู 2 เทิร์น + เกราะ</div>
       </div>
     </div>
 
     <div class="card class-card" onclick="startNewGame('mage')">
-      <div class="class-ico">🔮</div>
+      <div class="class-ico"><canvas id="prev-mage" width="48" height="48"></canvas></div>
       <div>
         <div style="font-weight:800;font-size:15px;color:#93c5fd">จอมเวท (Mage)</div>
-        <div style="font-size:12px;color:var(--muted)">HP 38 • MP 35 • ATK 6</div>
-        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: ลูกไฟ (7 MP) — ยิงเวทระยะไกลใส่ศัตรูที่ใกล้สุด</div>
+        <div style="font-size:11.5px;color:var(--muted)">HP 42 • MP 38 • ATK 7</div>
+        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: ลูกไฟ — ยิงเวทระยะไกล 5 ช่อง</div>
       </div>
     </div>
 
     <div class="card class-card" onclick="startNewGame('rogue')">
-      <div class="class-ico">🗡️</div>
+      <div class="class-ico"><canvas id="prev-rogue" width="48" height="48"></canvas></div>
       <div>
         <div style="font-weight:800;font-size:15px;color:#86efac">นักฆ่า (Rogue)</div>
-        <div style="font-size:12px;color:var(--muted)">HP 44 • ATK 8 • Crit 25%</div>
-        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: แทงเงา (8 MP) — ดาเมจ 2.2x + ติดพิษ</div>
+        <div style="font-size:11.5px;color:var(--muted)">HP 48 • ATK 9 • Crit 26%</div>
+        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: แทงเงา — ดาเมจ 2.3x + ติดพิษ</div>
+      </div>
+    </div>
+
+    <div class="card class-card" onclick="startNewGame('ranger')">
+      <div class="class-ico"><canvas id="prev-ranger" width="48" height="48"></canvas></div>
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#fde047">นักธนู (Ranger)</div>
+        <div style="font-size:11.5px;color:var(--muted)">HP 46 • ATK 8 • Crit 20%</div>
+        <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px">สกิล: ศรทะลวง — ยิงไกล 6 ช่อง ดาเมจแรง</div>
       </div>
     </div>
   </div>
@@ -477,7 +319,7 @@
     <div class="card" id="shop-list"></div>
   </div>
 
-  <!-- Menu / Pause Modal -->
+  <!-- Menu Modal -->
   <div class="modal" id="menu-modal">
     <div class="modal-header">
       <div class="modal-title">⚙️ เมนู</div>
@@ -485,10 +327,10 @@
     </div>
     <div class="card" style="font-size:13px;line-height:1.6">
       <b>วิธีเล่น:</b><br>
-      • ใช้ปุ่มทิศทาง ปัดหน้าจอ หรือแตะบนแผนที่เพื่อเดิน/โจมตี<br>
-      • เดินชนศัตรูเพื่อโจมตีระยะประชิด<br>
-      • ค้นหาบันได (🟨) เพื่อลงสู่ชั้นถัดไป<br>
-      • ทุกๆ 5 ชั้นจะพบบอสผู้พิทักษ์ดันเจี้ยน!
+      • ใช้ปุ่มทิศทางหรือปัดหน้าจอเพื่อเดิน/โจมตี<br>
+      • ทำภารกิจประจำชั้นเพื่อรับทองโบนัส<br>
+      • ทุก 3 ชั้นจะมีโซนไบโอมใหม่และร้านค้า<br>
+      • ทุก 5 ชั้นจะพบบอสผู้พิทักษ์!
     </div>
     <button class="btn secondary" style="margin-bottom:10px" onclick="saveGame();closeModals();addLog('บันทึกเกมเรียบร้อย 💾')">💾 บันทึกเกม</button>
     <button class="btn" style="background:#b91c1c" onclick="returnToTitle()">🏠 กลับหน้าหลัก</button>
@@ -505,870 +347,20 @@
   </div>
 </div>
 
+<script src="sprites.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
 <script>
-const MAP_W = 31, MAP_H = 31, TILE = 34;
-const T_WALL = 0, T_FLOOR = 1, T_STAIRS = 2, T_CHEST = 3, T_SHRINE = 4, T_TRAP = 5, T_SHOP = 6;
-
-const CLASSES = {
-  knight: { name: 'อัศวิน', hp: 55, mp: 20, atk: 7, def: 3, crit: 10, skill: 'ฟาดโล่', skillCost: 8, ico: '🛡️' },
-  mage:   { name: 'จอมเวท', hp: 38, mp: 35, atk: 6, def: 1, crit: 12, skill: 'ลูกไฟ', skillCost: 7, ico: '🔥' },
-  rogue:  { name: 'นักฆ่า', hp: 44, mp: 24, atk: 8, def: 2, crit: 25, skill: 'แทงเงา', skillCost: 8, ico: '🗡️' }
-};
-
-const ENEMY_TEMPLATES = [
-  { name: 'สไลม์', ico: '🟢', color: '#4ade80', hp: 14, atk: 4, def: 0, xp: 10, gold: 4, minF: 1 },
-  { name: 'หนูยักษ์', ico: '🐀', color: '#a8a29e', hp: 18, atk: 5, def: 1, xp: 14, gold: 6, minF: 1 },
-  { name: 'โครงกระดูก', ico: '💀', color: '#e2e8f0', hp: 24, atk: 7, def: 2, xp: 20, gold: 9, minF: 2 },
-  { name: 'ก็อบลิน', ico: '👺', color: '#84cc16', hp: 30, atk: 9, def: 2, xp: 26, gold: 12, minF: 3 },
-  { name: 'ค้างคาวดูดเลือด', ico: '🦇', color: '#c084fc', hp: 26, atk: 10, def: 1, xp: 28, gold: 13, minF: 3 },
-  { name: 'ออร์ค', ico: '👹', color: '#f97316', hp: 44, atk: 12, def: 4, xp: 40, gold: 18, minF: 4 },
-  { name: 'อัศวินมืด', ico: '🖤', color: '#94a3b8', hp: 58, atk: 15, def: 6, xp: 55, gold: 25, minF: 6 }
-];
-
-const BOSS_TEMPLATES = [
-  { name: 'ราชาโครงกระดูก', ico: '👑', color: '#facc15', hp: 95, atk: 14, def: 4, xp: 120, gold: 60 },
-  { name: 'จอมมารออร์ค', ico: '👿', color: '#ef4444', hp: 160, atk: 20, def: 6, xp: 220, gold: 110 },
-  { name: 'มังกรเงามืด', ico: '🐉', color: '#a855f7', hp: 250, atk: 26, def: 8, xp: 400, gold: 200 }
-];
-
-let soundEnabled = true;
-let audioCtx = null;
-let state = null;
-let floatTexts = [];
-let shakeFrames = 0;
-
-function playTone(freq, dur, type='square', vol=0.06) {
-  if (!soundEnabled) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur);
-  } catch (e) {}
-}
-
-function haptic(ms) {
-  try { if (window.AndroidBridge) window.AndroidBridge.vibrate(ms); } catch (e) {}
-}
-
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-  document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
-}
-
-function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-
-function createItem(floor, forceEquip = false) {
-  const tier = Math.max(1, Math.floor((floor + 1) / 2));
-  const roll = Math.random();
-  if (!forceEquip && roll < 0.48) {
-    const sub = Math.random();
-    if (sub < 0.55) return { id: Math.random(), type: 'potion_hp', name: 'ยาฟื้นเลือด', ico: '🧪', val: 22 + tier * 6, price: 20 };
-    if (sub < 0.85) return { id: Math.random(), type: 'potion_mp', name: 'ยาฟื้นมานา', ico: '💧', val: 15 + tier * 4, price: 18 };
-    return { id: Math.random(), type: 'scroll_bolt', name: 'คัมภีร์สายฟ้า', ico: '📜', val: 22 + tier * 8, price: 32 };
-  }
-  const eqType = ['weapon', 'armor', 'ring'][rand(0, 2)];
-  const bonus = tier + rand(1, 3);
-  if (eqType === 'weapon') {
-    const names = ['มีดสั้น', 'ดาบเหล็ก', 'ขวานศึก', 'ดาบเวท', 'ดาบมังกร'];
-    return { id: Math.random(), type: 'weapon', name: `${names[Math.min(names.length-1, tier-1)]} +${bonus}`, ico: '⚔️', atk: bonus * 2, crit: tier * 2, price: 25 + bonus * 12 };
-  }
-  if (eqType === 'armor') {
-    const names = ['เกราะหนัง', 'เกราะโซ่', 'เกราะอัศวิน', 'เสื้อคลุมเงา', 'เกราะเทวะ'];
-    return { id: Math.random(), type: 'armor', name: `${names[Math.min(names.length-1, tier-1)]} +${bonus}`, ico: '🛡️', def: bonus + 1, hp: bonus * 5, price: 25 + bonus * 12 };
-  }
-  const names = ['แหวนพลัง', 'แหวนว่องไว', 'แหวนโลหิต', 'แหวนจอมเวท'];
-  return { id: Math.random(), type: 'ring', name: `${names[rand(0, names.length-1)]} +${bonus}`, ico: '💍', atk: bonus, mp: bonus * 3, crit: bonus * 2, price: 30 + bonus * 12 };
-}
-
-function generateFloor(floor) {
-  const map = Array.from({ length: MAP_H }, () => Array(MAP_W).fill(T_WALL));
-  const explored = Array.from({ length: MAP_H }, () => Array(MAP_W).fill(false));
-  const rooms = [];
-
-  for (let i = 0; i < 36; i++) {
-    const w = rand(5, 8), h = rand(5, 8);
-    const x = rand(1, MAP_W - w - 2), y = rand(1, MAP_H - h - 2);
-    const overlap = rooms.some(r => x <= r.x + r.w + 1 && x + w + 1 >= r.x && y <= r.y + r.h + 1 && y + h + 1 >= r.y);
-    if (!overlap) {
-      rooms.push({ x, y, w, h, cx: Math.floor(x + w / 2), cy: Math.floor(y + h / 2) });
-      for (let ry = y; ry < y + h; ry++) {
-        for (let rx = x; rx < x + w; rx++) map[ry][rx] = T_FLOOR;
-      }
+  // Render pixel-art previews on class selection cards
+  ['knight', 'mage', 'rogue', 'ranger'].forEach(cls => {
+    const c = document.getElementById('prev-' + cls);
+    if (c) {
+      const x = c.getContext('2d');
+      x.imageSmoothingEnabled = false;
+      const sp = getPixelSprite(cls + '_0', cls, 3);
+      if (sp) x.drawImage(sp, 0, 0);
     }
-  }
-
-  for (let i = 1; i < rooms.length; i++) {
-    const a = rooms[i - 1], b = rooms[i];
-    let cx = a.cx, cy = a.cy;
-    while (cx !== b.cx) { map[cy][cx] = T_FLOOR; cx += cx < b.cx ? 1 : -1; }
-    while (cy !== b.cy) { map[cy][cx] = T_FLOOR; cy += cy < b.cy ? 1 : -1; }
-  }
-
-  const startRoom = rooms[0];
-  const endRoom = rooms[rooms.length - 1];
-  map[endRoom.cy][endRoom.cx] = T_STAIRS;
-
-  const enemies = [];
-  const isBossFloor = floor % 5 === 0;
-
-  for (let i = 1; i < rooms.length; i++) {
-    const r = rooms[i];
-    if (i !== rooms.length - 1 && Math.random() < 0.38) {
-      map[r.cy][r.cx] = T_CHEST;
-    } else if (i !== rooms.length - 1 && Math.random() < 0.22) {
-      map[r.cy][r.cx] = T_SHRINE;
-    } else if (i !== rooms.length - 1 && Math.random() < 0.22) {
-      map[rand(r.y+1, r.y+r.h-2)][rand(r.x+1, r.x+r.w-2)] = T_TRAP;
-    }
-
-    if (floor % 3 === 0 && i === 1) {
-      map[r.cy][r.cx] = T_SHOP;
-    }
-
-    const count = rand(1, 2);
-    for (let e = 0; e < count; e++) {
-      const ex = rand(r.x, r.x + r.w - 1);
-      const ey = rand(r.y, r.y + r.h - 1);
-      if ((ex === endRoom.cx && ey === endRoom.cy) || enemies.some(m => m.x === ex && m.y === ey)) continue;
-      const pool = ENEMY_TEMPLATES.filter(t => t.minF <= floor);
-      const tpl = pool[rand(0, pool.length - 1)];
-      const scale = 1 + (floor - 1) * 0.22;
-      enemies.push({
-        id: Math.random(),
-        x: ex, y: ey,
-        name: tpl.name, ico: tpl.ico, color: tpl.color,
-        hp: Math.round(tpl.hp * scale), maxHp: Math.round(tpl.hp * scale),
-        atk: Math.round(tpl.atk * scale), def: Math.round(tpl.def * scale),
-        xp: Math.round(tpl.xp * scale), gold: Math.round(tpl.gold * scale),
-        stun: 0, poison: 0, isBoss: false
-      });
-    }
-  }
-
-  if (isBossFloor) {
-    const bIdx = Math.min(BOSS_TEMPLATES.length - 1, Math.floor(floor / 5) - 1);
-    const bt = BOSS_TEMPLATES[bIdx];
-    const scale = 1 + Math.max(0, floor - 5) * 0.15;
-    enemies.push({
-      id: Math.random(),
-      x: endRoom.cx, y: Math.max(1, endRoom.cy - 1),
-      name: bt.name, ico: bt.ico, color: bt.color,
-      hp: Math.round(bt.hp * scale), maxHp: Math.round(bt.hp * scale),
-      atk: Math.round(bt.atk * scale), def: Math.round(bt.def * scale),
-      xp: Math.round(bt.xp * scale), gold: Math.round(bt.gold * scale),
-      stun: 0, poison: 0, isBoss: true
-    });
-  }
-
-  return { map, explored, enemies, startX: startRoom.cx, startY: startRoom.cy };
-}
-
-function startNewGame(clsKey) {
-  const c = CLASSES[clsKey];
-  const f = generateFloor(1);
-  state = {
-    clsKey,
-    floor: 1,
-    kills: 0,
-    turn: 0,
-    logs: [`ยินดีต้อนรับสู่สุสานเงามืดในฐานะ ${c.name}!`],
-    player: {
-      x: f.startX, y: f.startY,
-      name: c.name, ico: c.ico,
-      lv: 1, xp: 0, nextXp: 35,
-      hp: c.hp, maxHp: c.hp,
-      mp: c.mp, maxMp: c.mp,
-      baseAtk: c.atk, baseDef: c.def, baseCrit: c.crit,
-      gold: 25,
-      shield: 0,
-      weapon: null, armor: null, ring: null,
-      inv: [
-        { id: Math.random(), type: 'potion_hp', name: 'ยาฟื้นเลือด', ico: '🧪', val: 25, price: 20 },
-        { id: Math.random(), type: 'potion_hp', name: 'ยาฟื้นเลือด', ico: '🧪', val: 25, price: 20 }
-      ]
-    },
-    dungeon: f,
-    shopItems: generateShop(1)
-  };
-  revealFog();
-  closeModals();
-  updateHUD();
-  render();
-  saveGame();
-  playTone(440, 0.12, 'triangle');
-}
-
-function generateShop(floor) {
-  return [
-    createItem(floor, false),
-    createItem(floor + 1, true),
-    createItem(floor + 1, true),
-    { id: Math.random(), type: 'potion_hp', name: 'ยาฟื้นเลือด', ico: '🧪', val: 30 + floor * 3, price: 22 }
-  ];
-}
-
-function continueGame() {
-  const raw = localStorage.getItem('shadow_crypt_save');
-  if (!raw) return;
-  state = JSON.parse(raw);
-  closeModals();
-  updateHUD();
-  render();
-}
-
-function saveGame() {
-  if (!state) return;
-  localStorage.setItem('shadow_crypt_save', JSON.stringify(state));
-}
-window.autoSaveGame = saveGame;
-
-function getStats() {
-  const p = state.player;
-  const atk = p.baseAtk + (p.weapon?.atk || 0) + (p.ring?.atk || 0);
-  const def = p.baseDef + (p.armor?.def || 0);
-  const crit = Math.min(75, p.baseCrit + (p.weapon?.crit || 0) + (p.ring?.crit || 0));
-  const maxHp = p.maxHp + (p.armor?.hp || 0);
-  const maxMp = p.maxMp + (p.ring?.mp || 0);
-  return { atk, def, crit, maxHp, maxMp };
-}
-
-function addLog(msg) {
-  state.logs.push(msg);
-  if (state.logs.length > 3) state.logs.shift();
-  const box = document.getElementById('log-box');
-  box.innerHTML = state.logs.map(l => `<div class="log-line">${l}</div>`).join('');
-}
-
-function addFloat(x, y, text, color = '#fff') {
-  floatTexts.push({ x, y, text, color, life: 24 });
-}
-
-function revealFog() {
-  const { x, y } = state.player;
-  const R = 5;
-  for (let dy = -R; dy <= R; dy++) {
-    for (let dx = -R; dx <= R; dx++) {
-      if (dx * dx + dy * dy <= R * R + 2) {
-        const nx = x + dx, ny = y + dy;
-        if (nx >= 0 && ny >= 0 && nx < MAP_W && ny < MAP_H) {
-          state.dungeon.explored[ny][nx] = true;
-        }
-      }
-    }
-  }
-}
-
-function playerMove(dx, dy) {
-  if (!state || document.querySelector('.modal.open')) return;
-  const p = state.player;
-  const nx = p.x + dx, ny = p.y + dy;
-  if (nx < 0 || ny < 0 || nx >= MAP_W || ny >= MAP_H) return;
-
-  const enemy = state.dungeon.enemies.find(e => e.x === nx && e.y === ny);
-  if (enemy) {
-    attackEnemy(enemy, 1.0);
-    endTurn();
-    return;
-  }
-
-  const tile = state.dungeon.map[ny][nx];
-  if (tile === T_WALL) {
-    playTone(120, 0.05, 'sine', 0.03);
-    return;
-  }
-
-  p.x = nx; p.y = ny;
-  playTone(210, 0.04, 'triangle', 0.02);
-
-  if (tile === T_CHEST) {
-    state.dungeon.map[ny][nx] = T_FLOOR;
-    const gold = rand(12, 28) + state.floor * 5;
-    p.gold += gold;
-    const item = createItem(state.floor, Math.random() < 0.45);
-    p.inv.push(item);
-    addLog(`เปิดหีบสมบัติ! ได้ ${gold} ทอง และ ${item.ico} ${item.name}`);
-    addFloat(nx, ny, `+${gold}G`, '#facc15');
-    playTone(660, 0.14, 'triangle');
-    haptic(25);
-  } else if (tile === T_SHRINE) {
-    state.dungeon.map[ny][nx] = T_FLOOR;
-    const st = getStats();
-    p.hp = Math.min(st.maxHp, p.hp + Math.round(st.maxHp * 0.45));
-    p.mp = Math.min(st.maxMp, p.mp + Math.round(st.maxMp * 0.5));
-    addLog('แท่นบูชาศักดิ์สิทธิ์ฟื้นฟูพลังชีวิตและมานา!');
-    addFloat(nx, ny, 'ฟื้นฟู!', '#4ade80');
-    playTone(523, 0.18, 'sine');
-  } else if (tile === T_TRAP) {
-    state.dungeon.map[ny][nx] = T_FLOOR;
-    const dmg = Math.max(3, 5 + state.floor * 2);
-    damagePlayer(dmg, 'กับดักหนาม');
-  } else if (tile === T_SHOP) {
-    openShop();
-  }
-
-  revealFog();
-  endTurn();
-}
-
-function playerWait() {
-  if (!state || document.querySelector('.modal.open')) return;
-  const st = getStats();
-  state.player.mp = Math.min(st.maxMp, state.player.mp + 2);
-  addLog('พักหายใจ ฟื้นฟู +2 MP');
-  endTurn();
-}
-
-function attackEnemy(enemy, mult = 1.0, extraEffect = null) {
-  const st = getStats();
-  const isCrit = Math.random() * 100 < st.crit;
-  let dmg = Math.max(1, Math.round((st.atk * mult - enemy.def * 0.5) * (isCrit ? 1.65 : 1) + rand(-1, 2)));
-  enemy.hp -= dmg;
-  if (extraEffect === 'stun') enemy.stun = 2;
-  if (extraEffect === 'poison') enemy.poison = 3;
-
-  addFloat(enemy.x, enemy.y, isCrit ? `💥${dmg}!` : `-${dmg}`, isCrit ? '#facc15' : '#f87171');
-  addLog(`โจมตี ${enemy.name} ${dmg} ดาเมจ${isCrit ? ' (คริติคอล!)' : ''}`);
-  playTone(isCrit ? 320 : 190, 0.09, 'sawtooth');
-  haptic(isCrit ? 40 : 18);
-  if (isCrit) shakeFrames = 5;
-
-  if (enemy.hp <= 0) {
-    killEnemy(enemy);
-  }
-}
-
-function killEnemy(enemy) {
-  state.dungeon.enemies = state.dungeon.enemies.filter(e => e.id !== enemy.id);
-  state.kills++;
-  state.player.gold += enemy.gold;
-  state.player.xp += enemy.xp;
-  addLog(`กำจัด ${enemy.name}! (+${enemy.xp} XP, +${enemy.gold} ทอง)`);
-  addFloat(enemy.x, enemy.y, `+${enemy.xp}XP`, '#38bdf8');
-  playTone(580, 0.14, 'triangle');
-
-  if (enemy.isBoss || Math.random() < 0.25) {
-    const drop = createItem(state.floor, enemy.isBoss);
-    state.player.inv.push(drop);
-    addLog(`ได้รับไอเทม: ${drop.ico} ${drop.name}`);
-  }
-
-  checkLevelUp();
-}
-
-function checkLevelUp() {
-  const p = state.player;
-  if (p.xp >= p.nextXp) {
-    p.xp -= p.nextXp;
-    p.lv++;
-    p.nextXp = Math.round(p.nextXp * 1.45);
-    const st = getStats();
-    p.hp = st.maxHp;
-    p.mp = st.maxMp;
-    playTone(784, 0.25, 'triangle');
-    haptic(60);
-    openPerkModal();
-  }
-}
-
-function openPerkModal() {
-  const perks = [
-    { title: '❤️ กายาเหล็กกล้า', desc: 'Max HP +12 และฟื้น HP เต็ม', apply: () => { state.player.maxHp += 12; state.player.hp = getStats().maxHp; } },
-    { title: '⚔️ พลังโจมตีล้นเหลือ', desc: 'ATK พื้นฐาน +3', apply: () => { state.player.baseAtk += 3; } },
-    { title: '🛡️ โล่แห่งผู้พิทักษ์', desc: 'DEF พื้นฐาน +2 และ Max HP +5', apply: () => { state.player.baseDef += 2; state.player.maxHp += 5; } },
-    { title: '⚡ สัญชาตญาณนักล่า', desc: 'โอกาสคริติคอล +8% และ ATK +1', apply: () => { state.player.baseCrit += 8; state.player.baseAtk += 1; } },
-    { title: '🔮 บ่อเกิดมานา', desc: 'Max MP +10 และฟื้น MP เต็ม', apply: () => { state.player.maxMp += 10; state.player.mp = getStats().maxMp; } }
-  ];
-  const chosen = perks.sort(() => Math.random() - 0.5).slice(0, 3);
-  const box = document.getElementById('perk-choices');
-  box.innerHTML = '';
-  chosen.forEach(pk => {
-    const div = document.createElement('div');
-    div.className = 'card class-card';
-    div.innerHTML = `<div><div style="font-weight:800;font-size:15px">${pk.title}</div><div style="font-size:12px;color:var(--muted);margin-top:3px">${pk.desc}</div></div>`;
-    div.onclick = () => {
-      pk.apply();
-      closeModals();
-      updateHUD();
-      render();
-      saveGame();
-    };
-    box.appendChild(div);
   });
-  document.getElementById('perk-modal').classList.add('open');
-}
-
-function useSkill() {
-  if (!state || document.querySelector('.modal.open')) return;
-  const p = state.player;
-  const cls = CLASSES[state.clsKey];
-  if (p.mp < cls.skillCost) {
-    addLog('มานาไม่พอ!');
-    playTone(110, 0.08, 'sine');
-    return;
-  }
-
-  let target = null;
-  let bestDist = 999;
-  for (const e of state.dungeon.enemies) {
-    const d = Math.abs(e.x - p.x) + Math.abs(e.y - p.y);
-    if (d < bestDist) { bestDist = d; target = e; }
-  }
-
-  if (state.clsKey === 'mage') {
-    if (!target || bestDist > 5) { addLog('ไม่มีศัตรูในระยะเวท (5 ช่อง)'); return; }
-    p.mp -= cls.skillCost;
-    attackEnemy(target, 1.9);
-    endTurn();
-  } else {
-    if (!target || bestDist > 1) { addLog('ต้องอยู่ติดกับศัตรูเพื่อใช้สกิล!'); return; }
-    p.mp -= cls.skillCost;
-    if (state.clsKey === 'knight') {
-      p.shield += 6;
-      attackEnemy(target, 1.45, 'stun');
-    } else {
-      attackEnemy(target, 2.2, 'poison');
-    }
-    endTurn();
-  }
-}
-
-function quickPotion() {
-  if (!state || document.querySelector('.modal.open')) return;
-  const idx = state.player.inv.findIndex(i => i.type === 'potion_hp');
-  if (idx === -1) { addLog('ไม่มียาฟื้นเลือดในกระเป๋า!'); return; }
-  useItem(idx);
-}
-
-function contextAction() {
-  if (!state) return;
-  const p = state.player;
-  const tile = state.dungeon.map[p.y][p.x];
-  if (tile === T_STAIRS) {
-    state.floor++;
-    state.dungeon = generateFloor(state.floor);
-    p.x = state.dungeon.startX;
-    p.y = state.dungeon.startY;
-    state.shopItems = generateShop(state.floor);
-    revealFog();
-    addLog(`ลงสู่ดันเจี้ยนชั้นที่ ${state.floor}!`);
-    playTone(520, 0.16, 'triangle');
-    updateHUD();
-    render();
-    saveGame();
-  } else if (tile === T_SHOP) {
-    openShop();
-  } else {
-    playerWait();
-  }
-}
-
-function endTurn() {
-  state.turn++;
-  const p = state.player;
-  if (state.turn % 4 === 0) {
-    const st = getStats();
-    p.mp = Math.min(st.maxMp, p.mp + 1);
-  }
-
-  for (const e of [...state.dungeon.enemies]) {
-    if (e.poison > 0) {
-      e.poison--;
-      e.hp -= 4;
-      addFloat(e.x, e.y, '-4☠️', '#4ade80');
-      if (e.hp <= 0) { killEnemy(e); continue; }
-    }
-    if (e.stun > 0) { e.stun--; continue; }
-
-    const dist = Math.abs(e.x - p.x) + Math.abs(e.y - p.y);
-    if (dist === 1) {
-      const dmg = Math.max(1, e.atk - Math.floor(getStats().def * 0.7) + rand(-1, 1));
-      damagePlayer(dmg, e.name);
-    } else if (dist <= 6) {
-      const stepX = e.x < p.x ? 1 : (e.x > p.x ? -1 : 0);
-      const stepY = e.y < p.y ? 1 : (e.y > p.y ? -1 : 0);
-      const tryMoves = Math.abs(e.x - p.x) >= Math.abs(e.y - p.y)
-        ? [[stepX, 0], [0, stepY]]
-        : [[0, stepY], [stepX, 0]];
-      for (const [mx, my] of tryMoves) {
-        if (mx === 0 && my === 0) continue;
-        const tx = e.x + mx, ty = e.y + my;
-        if (state.dungeon.map[ty][tx] !== T_WALL &&
-            !(tx === p.x && ty === p.y) &&
-            !state.dungeon.enemies.some(o => o.x === tx && o.y === ty)) {
-          e.x = tx; e.y = ty;
-          break;
-        }
-      }
-    }
-  }
-
-  updateHUD();
-  render();
-  saveGame();
-}
-
-function damagePlayer(dmg, source) {
-  const p = state.player;
-  if (p.shield > 0) {
-    const blocked = Math.min(p.shield, dmg);
-    p.shield -= blocked;
-    dmg -= blocked;
-  }
-  p.hp -= dmg;
-  addFloat(p.x, p.y, `-${dmg}`, '#ef4444');
-  addLog(`${source} โจมตีคุณ ${dmg} ดาเมจ!`);
-  playTone(130, 0.12, 'sawtooth');
-  haptic(35);
-  shakeFrames = 4;
-
-  if (p.hp <= 0) {
-    p.hp = 0;
-    gameOver();
-  }
-}
-
-function gameOver() {
-  localStorage.removeItem('shadow_crypt_save');
-  const best = Math.max(Number(localStorage.getItem('shadow_crypt_best') || 0), state.floor);
-  localStorage.setItem('shadow_crypt_best', best);
-  document.getElementById('gameover-stats').innerHTML =
-    `อาชีพ: <b>${state.player.name}</b><br>` +
-    `ไปถึงชั้น: <b>${state.floor}</b> (สถิติสูงสุด: ชั้น ${best})<br>` +
-    `เลเวล: <b>${state.player.lv}</b> • กำจัดมอนสเตอร์: <b>${state.kills}</b>`;
-  document.getElementById('gameover-modal').classList.add('open');
-  playTone(90, 0.4, 'sawtooth');
-}
-
-function useItem(idx) {
-  const p = state.player;
-  const item = p.inv[idx];
-  const st = getStats();
-  if (item.type === 'potion_hp') {
-    p.hp = Math.min(st.maxHp, p.hp + item.val);
-    addLog(`ดื่ม ${item.name} ฟื้นฟู +${item.val} HP`);
-    addFloat(p.x, p.y, `+${item.val}HP`, '#4ade80');
-    p.inv.splice(idx, 1);
-    playTone(520, 0.12, 'sine');
-  } else if (item.type === 'potion_mp') {
-    p.mp = Math.min(st.maxMp, p.mp + item.val);
-    addLog(`ดื่ม ${item.name} ฟื้นฟู +${item.val} MP`);
-    addFloat(p.x, p.y, `+${item.val}MP`, '#60a5fa');
-    p.inv.splice(idx, 1);
-    playTone(620, 0.12, 'sine');
-  } else if (item.type === 'scroll_bolt') {
-    let hit = 0;
-    for (const e of [...state.dungeon.enemies]) {
-      if (Math.abs(e.x - p.x) + Math.abs(e.y - p.y) <= 4) {
-        e.hp -= item.val;
-        addFloat(e.x, e.y, `⚡-${item.val}`, '#facc15');
-        hit++;
-        if (e.hp <= 0) killEnemy(e);
-      }
-    }
-    addLog(`ใช้คัมภีร์สายฟ้า โดนศัตรู ${hit} ตัว!`);
-    p.inv.splice(idx, 1);
-    playTone(880, 0.15, 'sawtooth');
-  } else {
-    const old = p[item.type];
-    p[item.type] = item;
-    p.inv.splice(idx, 1);
-    if (old) p.inv.push(old);
-    addLog(`สวมใส่ ${item.ico} ${item.name}`);
-    playTone(460, 0.1, 'triangle');
-  }
-  if (document.getElementById('inv-modal').classList.contains('open')) openInventory();
-  updateHUD();
-  render();
-  saveGame();
-}
-
-function openInventory() {
-  const p = state.player;
-  const st = getStats();
-  document.getElementById('stats-summary').innerHTML =
-    `<span>⚔️ ATK: <b>${st.atk}</b></span><span>🛡️ DEF: <b>${st.def}</b></span><span>💥 Crit: <b>${st.crit}%</b></span>`;
-  document.getElementById('slot-weapon').innerHTML = `<div>อาวุธ</div><b>${p.weapon ? p.weapon.ico + ' ' + p.weapon.name : 'ไม่มี'}</b>`;
-  document.getElementById('slot-armor').innerHTML = `<div>เกราะ</div><b>${p.armor ? p.armor.ico + ' ' + p.armor.name : 'ไม่มี'}</b>`;
-  document.getElementById('slot-ring').innerHTML = `<div>แหวน</div><b>${p.ring ? p.ring.ico + ' ' + p.ring.name : 'ไม่มี'}</b>`;
-
-  const list = document.getElementById('inv-list');
-  if (p.inv.length === 0) {
-    list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px">กระเป๋าว่างเปล่า</div>';
-  } else {
-    list.innerHTML = '';
-    p.inv.forEach((it, idx) => {
-      const row = document.createElement('div');
-      row.className = 'item-row';
-      const actionTxt = (it.type.startsWith('potion') || it.type.startsWith('scroll')) ? 'ใช้' : 'สวมใส่';
-      row.innerHTML = `<div><b>${it.ico} ${it.name}</b></div><button class="btn sm">${actionTxt}</button>`;
-      row.querySelector('button').onclick = () => useItem(idx);
-      list.appendChild(row);
-    });
-  }
-  document.getElementById('inv-modal').classList.add('open');
-}
-
-function openShop() {
-  document.getElementById('shop-gold').textContent = `🪙 ทองของคุณ: ${state.player.gold}`;
-  const list = document.getElementById('shop-list');
-  list.innerHTML = '';
-  state.shopItems.forEach((it, idx) => {
-    const row = document.createElement('div');
-    row.className = 'item-row';
-    row.innerHTML = `<div><b>${it.ico} ${it.name}</b><div style="font-size:11px;color:var(--gold)">ราคา ${it.price} ทอง</div></div><button class="btn sm">ซื้อ</button>`;
-    row.querySelector('button').onclick = () => {
-      if (state.player.gold < it.price) { addLog('ทองไม่พอ!'); return; }
-      state.player.gold -= it.price;
-      state.player.inv.push(it);
-      state.shopItems.splice(idx, 1);
-      playTone(700, 0.12, 'triangle');
-      openShop();
-      updateHUD();
-    };
-    list.appendChild(row);
-  });
-  if (state.shopItems.length === 0) list.innerHTML = '<div style="color:var(--muted);text-align:center">สินค้าหมดแล้ว!</div>';
-  document.getElementById('shop-modal').classList.add('open');
-}
-
-function openMenu() { document.getElementById('menu-modal').classList.add('open'); }
-function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); }
-
-function returnToTitle() {
-  closeModals();
-  refreshTitleScreen();
-  document.getElementById('title-modal').classList.add('open');
-}
-
-function refreshTitleScreen() {
-  const best = localStorage.getItem('shadow_crypt_best');
-  document.getElementById('best-score').textContent = best ? `🏆 สถิติสูงสุด: ดันเจี้ยนชั้น ${best}` : '';
-  document.getElementById('btn-continue').style.display = localStorage.getItem('shadow_crypt_save') ? 'block' : 'none';
-}
-
-function updateHUD() {
-  if (!state) return;
-  const p = state.player;
-  const st = getStats();
-  const cls = CLASSES[state.clsKey];
-  document.getElementById('hud-floor').textContent = `🏰 ชั้น ${state.floor}`;
-  document.getElementById('hud-lv').textContent = `⭐ Lv.${p.lv}`;
-  document.getElementById('hud-gold').textContent = `🪙 ${p.gold}`;
-  document.getElementById('hud-hp-txt').textContent = `${p.hp}/${st.maxHp}`;
-  document.getElementById('hud-mp-txt').textContent = `${p.mp}/${st.maxMp}`;
-  document.getElementById('hud-hp-bar').style.width = `${Math.max(0, (p.hp / st.maxHp) * 100)}%`;
-  document.getElementById('hud-mp-bar').style.width = `${Math.max(0, (p.mp / st.maxMp) * 100)}%`;
-  document.getElementById('hud-xp-bar').style.width = `${Math.min(100, (p.xp / p.nextXp) * 100)}%`;
-
-  document.getElementById('skill-ico').textContent = cls.ico;
-  document.getElementById('skill-name').textContent = `${cls.skill} (${cls.skillCost})`;
-  const pots = p.inv.filter(i => i.type === 'potion_hp').length;
-  document.getElementById('potion-count').textContent = `ยาเลือด (${pots})`;
-
-  const tile = state.dungeon.map[p.y][p.x];
-  const ctxBtn = document.getElementById('btn-context');
-  if (tile === T_STAIRS) {
-    ctxBtn.className = 'act-btn stairs';
-    document.getElementById('ctx-ico').textContent = '🪜';
-    document.getElementById('ctx-label').textContent = 'ลงชั้นถัดไป';
-  } else if (tile === T_SHOP) {
-    ctxBtn.className = 'act-btn stairs';
-    document.getElementById('ctx-ico').textContent = '🧙';
-    document.getElementById('ctx-label').textContent = 'ร้านค้า';
-  } else {
-    ctxBtn.className = 'act-btn';
-    document.getElementById('ctx-ico').textContent = '⏳';
-    document.getElementById('ctx-label').textContent = 'รอ/ฟื้นMP';
-  }
-
-  const boss = state.dungeon.enemies.find(e => e.isBoss);
-  const bossBar = document.getElementById('boss-bar');
-  if (boss && state.dungeon.explored[boss.y][boss.x]) {
-    bossBar.style.display = 'block';
-    document.getElementById('boss-name').textContent = `${boss.ico} ${boss.name}`;
-    document.getElementById('boss-hp-txt').textContent = `${boss.hp}/${boss.maxHp}`;
-    document.getElementById('boss-hp-fill').style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
-  } else {
-    bossBar.style.display = 'none';
-  }
-}
-
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-
-function resizeCanvas() {
-  const wrap = canvas.parentElement;
-  canvas.width = wrap.clientWidth;
-  canvas.height = wrap.clientHeight;
-  render();
-}
-window.addEventListener('resize', resizeCanvas);
-
-function render() {
-  if (!state) return;
-  const W = canvas.width, H = canvas.height;
-  ctx.fillStyle = '#07080d';
-  ctx.fillRect(0, 0, W, H);
-
-  const p = state.player;
-  const sx = shakeFrames > 0 ? rand(-4, 4) : 0;
-  const sy = shakeFrames > 0 ? rand(-4, 4) : 0;
-  if (shakeFrames > 0) shakeFrames--;
-
-  const camX = p.x * TILE + TILE / 2 - W / 2 + sx;
-  const camY = p.y * TILE + TILE / 2 - H / 2 + sy;
-
-  ctx.save();
-  ctx.translate(-camX, -camY);
-
-  for (let y = 0; y < MAP_H; y++) {
-    for (let x = 0; x < MAP_W; x++) {
-      if (!state.dungeon.explored[y][x]) continue;
-      const dist = Math.hypot(x - p.x, y - p.y);
-      const visible = dist <= 5.5;
-      const t = state.dungeon.map[y][x];
-      const px = x * TILE, py = y * TILE;
-
-      if (t === T_WALL) {
-        ctx.fillStyle = visible ? '#23283d' : '#121521';
-        ctx.fillRect(px, py, TILE, TILE);
-        ctx.fillStyle = visible ? '#313854' : '#181c2c';
-        ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 8);
-      } else {
-        ctx.fillStyle = visible ? '#111420' : '#0b0d15';
-        ctx.fillRect(px, py, TILE, TILE);
-        ctx.strokeStyle = '#191d2e';
-        ctx.strokeRect(px, py, TILE, TILE);
-      }
-
-      if (visible) {
-        ctx.font = '20px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        if (t === T_STAIRS) {
-          ctx.fillStyle = 'rgba(234, 179, 8, 0.2)';
-          ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
-          ctx.fillText('🪜', px + TILE / 2, py + TILE / 2);
-        } else if (t === T_CHEST) {
-          ctx.fillText('🧰', px + TILE / 2, py + TILE / 2);
-        } else if (t === T_SHRINE) {
-          ctx.fillText('⛩️', px + TILE / 2, py + TILE / 2);
-        } else if (t === T_TRAP) {
-          ctx.fillText('🔺', px + TILE / 2, py + TILE / 2);
-        } else if (t === T_SHOP) {
-          ctx.fillText('🧙', px + TILE / 2, py + TILE / 2);
-        }
-      }
-    }
-  }
-
-  // Enemies
-  for (const e of state.dungeon.enemies) {
-    if (Math.hypot(e.x - p.x, e.y - p.y) > 5.5) continue;
-    const px = e.x * TILE, py = e.y * TILE;
-    ctx.font = e.isBoss ? '26px sans-serif' : '22px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(e.ico, px + TILE / 2, py + TILE / 2);
-    // Mini HP bar
-    ctx.fillStyle = '#000';
-    ctx.fillRect(px + 4, py + 2, TILE - 8, 4);
-    ctx.fillStyle = e.isBoss ? '#facc15' : '#ef4444';
-    ctx.fillRect(px + 4, py + 2, (TILE - 8) * Math.max(0, e.hp / e.maxHp), 4);
-  }
-
-  // Player
-  const ppx = p.x * TILE, ppy = p.y * TILE;
-  const grad = ctx.createRadialGradient(ppx + TILE/2, ppy + TILE/2, 4, ppx + TILE/2, ppy + TILE/2, TILE * 3);
-  grad.addColorStop(0, 'rgba(168, 85, 247, 0.22)');
-  grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(ppx - TILE*3, ppy - TILE*3, TILE*7, TILE*7);
-
-  ctx.font = '24px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(p.ico, ppx + TILE / 2, ppy + TILE / 2);
-
-  // Floating texts
-  for (let i = floatTexts.length - 1; i >= 0; i--) {
-    const f = floatTexts[i];
-    ctx.font = 'bold 13px sans-serif';
-    ctx.fillStyle = f.color;
-    ctx.fillText(f.text, f.x * TILE + TILE / 2, f.y * TILE - (24 - f.life) * 0.7);
-    f.life--;
-    if (f.life <= 0) floatTexts.splice(i, 1);
-  }
-
-  ctx.restore();
-
-  // Minimap (top right)
-  const mmSize = 3;
-  const mmX = W - MAP_W * mmSize - 8;
-  const mmY = 8;
-  ctx.fillStyle = 'rgba(11, 12, 18, 0.75)';
-  ctx.fillRect(mmX - 2, mmY - 2, MAP_W * mmSize + 4, MAP_H * mmSize + 4);
-  for (let y = 0; y < MAP_H; y++) {
-    for (let x = 0; x < MAP_W; x++) {
-      if (!state.dungeon.explored[y][x]) continue;
-      const t = state.dungeon.map[y][x];
-      if (t === T_WALL) continue;
-      ctx.fillStyle = t === T_STAIRS ? '#facc15' : (t === T_SHOP ? '#38bdf8' : '#475569');
-      ctx.fillRect(mmX + x * mmSize, mmY + y * mmSize, mmSize, mmSize);
-    }
-  }
-  ctx.fillStyle = '#a855f7';
-  ctx.fillRect(mmX + p.x * mmSize, mmY + p.y * mmSize, mmSize, mmSize);
-
-  if (floatTexts.length > 0 || shakeFrames > 0) {
-    requestAnimationFrame(render);
-  }
-}
-
-// Swipe / Tap support on Canvas
-let touchStartX = 0, touchStartY = 0;
-canvas.addEventListener('touchstart', e => {
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-}, { passive: true });
-canvas.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.hypot(dx, dy) > 26) {
-    if (Math.abs(dx) > Math.abs(dy)) playerMove(dx > 0 ? 1 : -1, 0);
-    else playerMove(0, dy > 0 ? 1 : -1);
-  }
-}, { passive: true });
-
-// Keyboard support for desktop testing
-window.addEventListener('keydown', e => {
-  if (e.key === 'ArrowUp' || e.key === 'w') playerMove(0, -1);
-  else if (e.key === 'ArrowDown' || e.key === 's') playerMove(0, 1);
-  else if (e.key === 'ArrowLeft' || e.key === 'a') playerMove(-1, 0);
-  else if (e.key === 'ArrowRight' || e.key === 'd') playerMove(1, 0);
-  else if (e.key === ' ') playerWait();
-});
-
-window.onAndroidBack = function() {
-  const openModal = document.querySelector('.modal.open:not(#title-modal):not(#gameover-modal)');
-  if (openModal) {
-    closeModals();
-    return true;
-  }
-  return false;
-};
-
-refreshTitleScreen();
-resizeCanvas();
 </script>
 </body>
 </html>
