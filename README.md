@@ -13,7 +13,10 @@
 - **ระบบเซฟอัตโนมัติ** และรองรับการสัมผัส (D-Pad + ปัดหน้าจอ) พร้อมเสียงเอฟเฟกต์และระบบสั่น
 
 ## 📦 ดาวน์โหลด APK
-สามารถดาวน์โหลดไฟล์ `.apk` ได้จากหน้า **Releases** ของ Repository นี้ หรือจาก **GitHub Actions** Artifacts
+สามารถดาวน์โหลดไฟล์ `.apk` ได้โดยตรงจากลิงก์นี้:
+- 👉 **[ดาวน์โหลด ShadowCryptRPG-v1.0.0.apk](https://github.com/kdikhlayphea-hue/shadow-crypt-rpg/raw/main/releases/ShadowCryptRPG-v1.0.0.apk)**
+
+หรือดาวน์โหลดไฟล์ build ล่าสุดได้จากแท็บ **Actions** (Artifact: `shadow-crypt-rpg-debug-apk`) ของ Repository นี้
 
 ## 🛠️ วิธีคอมไพล์เอง
 ```bash
